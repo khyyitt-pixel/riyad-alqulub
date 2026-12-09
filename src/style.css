@@ -64,7 +64,8 @@
 
 html { -webkit-text-size-adjust: 100%; }
 
-html, body, #root { margin: 0; min-height: 100%; }
+html, body, #root { margin: 0; min-height: 100%; max-width: 100%; }
+html, body { overflow-x: clip; }
 
 body {
     background: var(--ds-page);
@@ -138,8 +139,9 @@ body {
 
 /* nav as segmented pills */
 .rz-nav {
-    display: flex;
-    gap: var(--s-2);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-1);
     padding: var(--s-1);
     margin-bottom: var(--s-6);
     background: #fff;
@@ -153,12 +155,12 @@ body {
 .rz-nav::-webkit-scrollbar { display: none; }
 
 .rz-nav a {
-    flex: 1 1 0;
     display: inline-flex;
+    min-width: 0;
     align-items: center;
     justify-content: center;
-    min-height: 42px;
-    padding: 8px 16px;
+    min-height: 44px;
+    padding: 8px 10px;
     font-size: var(--fs-sm);
     font-weight: 600;
     color: var(--ds-ink-2);
@@ -807,8 +809,8 @@ html .file-callout-title {
     .rz-card { padding: var(--s-6); }
     .rz-quote { padding: var(--s-5) var(--s-6); }
     .rz-done { width: auto; min-width: 260px; }
-    .rz-nav { display: inline-flex; }
-    .rz-nav a { flex: 0 0 auto; padding: 8px 26px; }
+    .rz-nav { display: inline-grid; grid-template-columns: repeat(3, auto); }
+    .rz-nav a { padding: 8px 30px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
