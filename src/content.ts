@@ -1,3 +1,5 @@
+import { RAJAB_EXTRA } from './content-extra';
+
 export type Training = {
     id: string;
     kind: string;
@@ -571,6 +573,11 @@ const RAJAB: Day[] = [
         ],
     },
 ];
+
+RAJAB.forEach((d) => {
+    const extra = RAJAB_EXTRA[d.n];
+    if (extra && extra.length) d.trainings.push(...extra);
+});
 
 export const months: Month[] = [
     { key: 'rajab', name: 'رجب', start: '2026-12-10', end: '2027-01-08', days: RAJAB },

@@ -282,7 +282,7 @@ function DayBlock({ day, done, onToggle }: { day: Day; done: string[]; onToggle:
                     <span className="rz-day-num">{`اليوم ${day.n}`}</span>
                     <h2 className="rz-day-theme">{day.theme}</h2>
                 </div>
-                <span className="rz-day-score">{`${finished} / ${day.trainings.length}`}</span>
+                <span className="rz-day-score">{`${finished} من ${day.trainings.length}`}</span>
             </div>
             <Bar value={finished} max={day.trainings.length} />
             {day.trainings.map((t, i) => (
@@ -418,12 +418,12 @@ function TodayScreen({ store }: { store: ReturnType<typeof useStore> }) {
                     <div className="rz-overview">
                         <div className="rz-ov-row">
                             <span>تدريب النهاردة</span>
-                            <b>{`${todayFinished} / ${day.trainings.length}`}</b>
+                            <b>{`${todayFinished} من ${day.trainings.length}`}</b>
                         </div>
                         <Bar value={todayFinished} max={day.trainings.length} />
                         <div className="rz-ov-row rz-ov-second">
                             <span>{`أيام كاملة في ${month.name}`}</span>
-                            <b>{`${monthDone} / ${month.days.length || 30}`}</b>
+                            <b>{`${monthDone} من ${month.days.length || 30}`}</b>
                         </div>
                         <Bar value={monthDone} max={month.days.length || 30} />
                     </div>
