@@ -607,7 +607,7 @@ export const RAJAB_EXTRA: Record<number, Training[]> = {
             kind: 'من العلم',
             title: 'تخيّل المستقبل بتفاصيله',
             why: 'لما تفكر في مستقبلك بتفاصيله، بتدي قيمة أكبر للفايدة البعيدة. في تجارب، التفكير المستقبلي التفصيلي قلل تفضيل المكسب السريع على المكسب اللي بعده.',
-            whyRef: 'Daniel, Stanton & Epstein, Episodic future thinking reduces delay discounting, Psychonomic Bulletin & Review, 2013',
+            whyRef: 'Daniel, Stanton & Epstein, The future is now: reducing impulsivity and energy intake using episodic future thinking, Psychological Science, 2013',
             action: [
                 'اكتب ٣ جمل عن نفسك بعد سنة لو كملت على خطتك.',
                 'اقراها قبل أي قرار بتأجيل.',
