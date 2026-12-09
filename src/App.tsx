@@ -556,12 +556,6 @@ export function App() {
                 <Route path="/path" element={<PathScreen store={store} />} />
                 <Route path="/account" element={<AccountScreen store={store} />} />
             </Routes>
-            <Group label="كمان" heading="عن الأشهر الحرم">
-                <Paragraph>
-                    لو عايز تعرف الأربعة أشهر وفضل كل واحد منها:{' '}
-                    <TextLink href="https://files.instinct.com/tr7vw56get3l">الدليل الكامل عن الأشهر الحرم</TextLink>.
-                </Paragraph>
-            </Group>
             <Closing>
                 التدريبات اللي من كلام السلف مكتوب تحت كل قول مصدره (الكتاب اللي اتنقل عنه). والتدريبات العلمية مكتوب جنبها المرجع اللي اتبنت عليه. راجعنا المحتوى في ٩ ديسمبر ٢٠٢٦.
             </Closing>
