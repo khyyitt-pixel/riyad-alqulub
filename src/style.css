@@ -268,6 +268,35 @@ html .file-text-link {
     text-decoration-thickness: 1px;
 }
 
+
+/* links inside body copy */
+html .file-p a,
+html .file-group a,
+html .file-intro a {
+    color: var(--ds-teal);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-underline-position: under;
+    border-radius: 4px;
+    transition: color 140ms ease, background 140ms ease;
+}
+
+html .file-p a:hover,
+html .file-group a:hover,
+html .file-intro a:hover {
+    color: var(--ds-teal-dark);
+    background: var(--ds-teal-tint);
+}
+
+html .file-p a:focus-visible,
+html .file-group a:focus-visible,
+html .file-intro a:focus-visible {
+    outline: 2px solid var(--ds-teal);
+    outline-offset: 2px;
+}
+
 html .file-callout {
     background: var(--ds-parchment);
     border: 1px solid var(--ds-hairline);
