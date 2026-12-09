@@ -222,6 +222,41 @@ function Bar({ value, max }: { value: number; max: number }) {
     );
 }
 
+function Ring({ value, max, size = 84, label }: { value: number; max: number; size?: number; label: string }) {
+    const pct = max > 0 ? Math.min(1, value / max) : 0;
+    const stroke = 7;
+    const r = (size - stroke) / 2;
+    const c = 2 * Math.PI * r;
+    const [on, setOn] = useState(false);
+    useEffect(() => {
+        const t = window.setTimeout(() => setOn(true), 120);
+        return () => window.clearTimeout(t);
+    }, []);
+    return (
+        <div
+            className="rz-ring"
+            style={{ width: size, height: size }}
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={max}
+            aria-valuenow={value}
+            aria-valuetext={label}
+        >
+            <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
+                <circle className="rz-ring-track" cx={size / 2} cy={size / 2} r={r} />
+                <circle
+                    className="rz-ring-bar"
+                    cx={size / 2}
+                    cy={size / 2}
+                    r={r}
+                    style={{ strokeDasharray: c, strokeDashoffset: on ? c * (1 - pct) : c }}
+                />
+            </svg>
+            <span className="rz-ring-txt">{label}</span>
+        </div>
+    );
+}
+
 function TrainingCard({
     t,
     index,
@@ -279,13 +314,12 @@ function DayBlock({ day, done, onToggle }: { day: Day; done: string[]; onToggle:
     return (
         <section className="rz-day">
             <div className="rz-day-head">
-                <div>
+                <Ring value={finished} max={day.trainings.length} size={62} label={`${finished}/${day.trainings.length}`} />
+                <div className="rz-day-meta">
                     <span className="rz-day-num">{`اليوم ${day.n}`}</span>
                     <h2 className="rz-day-theme">{day.theme}</h2>
                 </div>
-                <span className="rz-day-score">{`${finished} من ${day.trainings.length}`}</span>
             </div>
-            <Bar value={finished} max={day.trainings.length} />
             {day.trainings.map((t, i) => (
                 <TrainingCard key={t.id} t={t} index={i} total={day.trainings.length} done={done.includes(t.id)} onToggle={() => onToggle(t.id)} />
             ))}
@@ -418,16 +452,17 @@ function TodayScreen({ store }: { store: ReturnType<typeof useStore> }) {
             ) : (
                 <>
                     <div className="rz-overview">
-                        <div className="rz-ov-row">
-                            <span>تدريب النهاردة</span>
-                            <b>{`${todayFinished} من ${day.trainings.length}`}</b>
+                        <div className="rz-ov-ring">
+                            <Ring value={todayFinished} max={day.trainings.length} size={92} label={`${todayFinished}/${day.trainings.length}`} />
+                            <span className="rz-ov-ring-cap">تدريب النهاردة</span>
                         </div>
-                        <Bar value={todayFinished} max={day.trainings.length} />
-                        <div className="rz-ov-row rz-ov-second">
-                            <span>{`أيام كاملة في ${month.name}`}</span>
-                            <b>{`${monthDone} من ${month.days.length || 30}`}</b>
+                        <div className="rz-ov-side">
+                            <div className="rz-ov-row">
+                                <span>{`أيام كاملة في ${month.name}`}</span>
+                                <b>{`${monthDone} من ${month.days.length || 30}`}</b>
+                            </div>
+                            <Bar value={monthDone} max={month.days.length || 30} />
                         </div>
-                        <Bar value={monthDone} max={month.days.length || 30} />
                     </div>
                     <DayBlock day={day} done={store.done} onToggle={store.toggle} />
                     <Group label={month.name} heading="المسار كامل">
@@ -444,7 +479,7 @@ function TodayScreen({ store }: { store: ReturnType<typeof useStore> }) {
 function PathScreen({ store }: { store: ReturnType<typeof useStore> }) {
     const now = new Date();
     const month = activeMonth(now);
-    const [open, setOpen] = useState<number | null>(null);
+    const [open, setOpen] = useState<number | null>(() => dayNumber(month, now));
 
     return (
         <>
@@ -475,7 +510,7 @@ function PathScreen({ store }: { store: ReturnType<typeof useStore> }) {
                                             : fmtDateObj(new Date(parseLocal(month.start).getTime() + (d.n - 1) * DAY_MS))}
                                     </span>
                                 </span>
-                                <span className="rz-path-state">{unlocked ? (finished === all ? '✓' : '') : '🔒'}</span>
+                                <span className="rz-path-state">{unlocked && finished === all ? '✓' : ''}</span>
                             </button>
                             {open === d.n && unlocked ? <DayBlock day={d} done={store.done} onToggle={store.toggle} /> : null}
                         </li>
@@ -551,11 +586,13 @@ export function App() {
                 <NavLink to="/path">المسار</NavLink>
                 <NavLink to="/account">الحساب</NavLink>
             </nav>
-            <Routes>
-                <Route path="/" element={<TodayScreen store={store} />} />
-                <Route path="/path" element={<PathScreen store={store} />} />
-                <Route path="/account" element={<AccountScreen store={store} />} />
-            </Routes>
+            <div className="rz-body">
+                <Routes>
+                    <Route path="/" element={<TodayScreen store={store} />} />
+                    <Route path="/path" element={<PathScreen store={store} />} />
+                    <Route path="/account" element={<AccountScreen store={store} />} />
+                </Routes>
+            </div>
             <Closing>
                 التدريبات اللي من كلام السلف مكتوب تحت كل قول مصدره (الكتاب اللي اتنقل عنه). والتدريبات العلمية مكتوب جنبها المرجع اللي اتبنت عليه. راجعنا المحتوى في ٩ ديسمبر ٢٠٢٦.
             </Closing>

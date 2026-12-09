@@ -7,10 +7,13 @@
   "start_url": "/#/",
   "scope": "/",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait",
-  "background_color": "#f7f4ee",
-  "theme_color": "#14685f",
+  "background_color": "#fbf4e4",
+  "theme_color": "#efe2c8",
   "icons": [
     {
       "src": "/icons/icon-192.png",

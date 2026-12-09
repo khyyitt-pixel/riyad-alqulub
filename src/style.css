@@ -1,921 +1,983 @@
-@font-face { font-family: "Amiri"; src: url("./fonts/amiri-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Amiri"; src: url("./fonts/amiri-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: "Plex Arabic"; src: url("./fonts/plex-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Plex Arabic"; src: url("./fonts/plex-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: Amiri; src: url(./fonts/amiri-400.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Amiri; src: url(./fonts/amiri-700.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: Naskh; src: url(./fonts/naskh-400.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Naskh; src: url(./fonts/naskh-700.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: Plex; src: url(./fonts/plex-300.woff2) format('woff2'); font-weight: 300; font-display: swap; }
+@font-face { font-family: Plex; src: url(./fonts/plex-400.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Plex; src: url(./fonts/plex-600.woff2) format('woff2'); font-weight: 600; font-display: swap; }
 
-/* ============================================================
-   Design tokens
-   ============================================================ */
+/* ---------- tokens ---------- */
 :root {
-    /* colour */
-    --ds-page: #f7f4ee;
-    --ds-surface: #ffffff;
-    --ds-ink: #1b1a18;
-    --ds-ink-2: #57534c;
-    --ds-hairline: #e7e1d7;
-    --ds-teal: #14685f;
-    --ds-teal-dark: #0f524b;
-    --ds-teal-tint: #eef5f4;
-    --ds-parchment: #f8f4ec;
-    --ds-amber: #a86200;
-    --ds-amber-tint: #fff6e2;
-    --ds-amber-ink: #3a2905;
-    --ds-amber-soft: #8a4b00;
-
-    /* type */
-    --ds-font-display: "Amiri", "Aime", Georgia, serif;
-    --ds-font-text: "Plex Arabic", "KMR Melange Grotesk", "Noto Sans Arabic", system-ui, sans-serif;
-    --fs-xs: 0.78rem;
-    --fs-sm: 0.84rem;
-    --fs-base: 1rem;
-    --fs-body: clamp(1rem, 0.97rem + 0.18vw, 1.075rem);
-    --fs-lead: clamp(1.06rem, 1rem + 0.3vw, 1.18rem);
-    --fs-h3: clamp(1.2rem, 1.08rem + 0.6vw, 1.42rem);
-    --fs-h2: clamp(1.5rem, 1.24rem + 1.1vw, 1.95rem);
-    --fs-h1: clamp(1.85rem, 1.4rem + 1.9vw, 2.6rem);
-    --fs-quote: clamp(1.28rem, 1.1rem + 0.8vw, 1.55rem);
-
-    /* space */
-    --s-1: 4px;
-    --s-2: 8px;
-    --s-3: 12px;
-    --s-4: 16px;
-    --s-5: 20px;
-    --s-6: 28px;
-    --s-7: 40px;
-    --s-8: 56px;
-
-    /* shape */
-    --r-sm: 10px;
-    --r-md: 14px;
-    --r-lg: 20px;
-    --r-xl: 24px;
-    --shadow-card: 0 1px 2px rgba(27, 26, 24, 0.05), 0 2px 6px rgba(27, 26, 24, 0.04);
-
-    /* legacy aliases used by components */
-    --rz-ink: var(--ds-ink);
-    --rz-ink-2: var(--ds-ink-2);
-    --rz-line: var(--ds-hairline);
-    --rz-teal: var(--ds-teal);
-    --rz-soft: var(--ds-parchment);
+    --paper: #efe2c8;
+    --sheet: #fbf4e4;
+    --wash: #f4e8d1;
+    --wash-2: #f8efdc;
+    --ink: #2b2314;
+    --body: #4a3f2c;
+    --muted: #7a6a4c;
+    --label: #85642a;
+    --gold: #9a7434;
+    --green: #3f5a45;
+    --line: #e2d2b0;
+    --line-2: #cbb489;
 }
 
-* { -webkit-tap-highlight-color: transparent; }
-
-html { -webkit-text-size-adjust: 100%; }
-
-html, body, #root { margin: 0; min-height: 100%; max-width: 100%; }
-html, body { overflow-x: clip; }
-
+* { box-sizing: border-box; }
+html {
+    -webkit-text-size-adjust: 100%;
+    background: var(--paper);
+    scroll-behavior: smooth;
+}
 body {
-    background: var(--ds-page);
-    color: var(--ds-ink);
-    font-family: var(--ds-font-text);
-    font-size: var(--fs-body);
-    line-height: 1.9;
-    font-feature-settings: "kern" 1;
-    text-rendering: optimizeLegibility;
+    margin: 0;
+    color: var(--body);
+    font-family: Naskh, Amiri, serif;
+    font-size: 18px;
+    line-height: 2;
+    background-color: var(--paper);
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><g fill='none' stroke='%239a7434' stroke-opacity='0.12' stroke-width='1'><rect x='18' y='18' width='28' height='28'/><rect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)'/></g></svg>");
+    background-size: 64px 64px;
+    -webkit-font-smoothing: antialiased;
 }
 
-::selection { background: #cfe6e2; color: #0d3f3a; }
-
-:focus-visible {
-    outline: 2px solid var(--ds-teal);
-    outline-offset: 2px;
-    border-radius: 6px;
-}
-
-/* ============================================================
-   Shell
-   ============================================================ */
+/* ---------- the sheet ---------- */
 .rz-shell {
-    max-width: 800px;
+    position: relative;
+    max-width: 880px;
     margin: 0 auto;
-    padding: var(--s-5) var(--s-4) var(--s-8);
+    min-height: 100vh;
+    padding-bottom: 30px;
+    background: var(--sheet);
+    border-inline: 1px solid var(--line-2);
+    box-shadow:
+        inset 0 0 0 8px var(--sheet),
+        inset 0 0 0 9px rgba(154, 116, 52, 0.22),
+        0 22px 56px rgba(94, 72, 38, 0.16);
 }
 
+/* ---------- header ---------- */
 .rz-top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--s-3);
-    padding: var(--s-2) 0 var(--s-4);
+    position: relative;
+    margin: 16px 14px 0;
+    padding: 34px 16px 22px;
+    text-align: center;
+    border: 1px solid var(--line-2);
+    border-radius: 170px 170px 5px 5px / 118px 118px 5px 5px;
+    background: linear-gradient(180deg, #fdf8ec, #f7edd9);
+    box-shadow:
+        inset 0 0 0 4px rgba(251, 244, 228, 0.95),
+        inset 0 0 0 5px rgba(154, 116, 52, 0.18);
 }
-
-.rz-brand { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-
-.rz-logo {
-    font-family: var(--ds-font-display);
-    font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2rem);
-    line-height: 1.25;
-    font-weight: 700;
-    color: var(--ds-ink);
-    letter-spacing: 0;
-}
-
-.rz-tag {
-    font-size: var(--fs-sm);
-    color: var(--ds-ink-2);
-    line-height: 1.6;
-}
-
-.rz-account a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 40px;
-    padding: 8px 18px;
-    font-size: var(--fs-sm);
-    font-weight: 600;
-    color: var(--ds-teal);
-    text-decoration: none;
-    background: var(--ds-surface);
-    border: 1px solid var(--ds-hairline);
-    border-radius: 999px;
-    white-space: nowrap;
-    transition: border-color 160ms ease, background 160ms ease;
-}
-
-.rz-account a:hover { border-color: var(--ds-teal); background: var(--ds-teal-tint); }
-
-/* nav as segmented pills */
-.rz-nav {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--s-1);
-    padding: var(--s-1);
-    margin-bottom: var(--s-6);
-    background: #fff;
-    border: 1px solid var(--ds-hairline);
-    border-radius: 999px;
-    box-shadow: var(--shadow-card);
-    overflow-x: auto;
-    scrollbar-width: none;
-}
-
-.rz-nav::-webkit-scrollbar { display: none; }
-
-.rz-nav a {
-    display: inline-flex;
-    min-width: 0;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 8px 10px;
-    font-size: var(--fs-sm);
-    font-weight: 600;
-    color: var(--ds-ink-2);
-    text-decoration: none;
-    border-radius: 999px;
-    white-space: nowrap;
-    transition: background 160ms ease, color 160ms ease;
-}
-
-.rz-nav a:hover { color: var(--ds-ink); background: #f4f1eb; }
-
-.rz-nav a[aria-current="page"] {
-    color: #fff;
-    background: var(--ds-teal);
-    box-shadow: none;
-}
-
-/* ============================================================
-   Long-form text pieces (ui.tsx)
-   ============================================================ */
-html .file-header { margin-bottom: var(--s-5); }
-
-html .file-title {
-    font-family: var(--ds-font-display);
-    font-size: var(--fs-h1);
-    font-weight: 700;
-    line-height: 1.35;
-    margin: 0 0 var(--s-2);
-    letter-spacing: 0;
-    color: var(--ds-ink);
-}
-
-html .file-fact {
-    font-size: var(--fs-sm);
-    color: var(--ds-ink-2);
-    margin: 0 0 var(--s-2);
-}
-
-html .file-group {
-    margin: 0 0 var(--s-7);
-}
-
-html .file-group-label {
-    display: block;
-    font-size: var(--fs-xs);
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: var(--ds-teal);
-    margin-bottom: var(--s-1);
-}
-
-html .file-group-heading {
-    font-family: var(--ds-font-display);
-    font-size: var(--fs-h2);
-    font-weight: 700;
-    line-height: 1.45;
-    margin: 0 0 var(--s-3);
-    letter-spacing: 0;
-    color: var(--ds-ink);
-}
-
-html .file-intro {
-    font-family: var(--ds-font-text);
-    font-size: var(--fs-lead);
-    line-height: 1.95;
-    color: var(--ds-ink-2);
-    margin: 0 0 var(--s-4);
-}
-
-html .file-p,
-html .file-bullets li {
-    font-size: var(--fs-body);
-    line-height: 2;
-    font-weight: 400;
-    color: var(--ds-ink);
-    margin: 0 0 var(--s-3);
-}
-
-html .file-key {
-    font-family: var(--ds-font-display);
-    font-size: var(--fs-h3);
-    line-height: 2.05;
-    letter-spacing: 0;
-}
-
-html .file-caption {
-    font-size: var(--fs-sm);
-    line-height: 1.85;
-    color: var(--ds-ink-2);
-}
-
-html .file-closing {
-    margin: var(--s-7) 0 0;
-    padding-top: var(--s-5);
-    border-top: 1px solid var(--ds-hairline);
-    font-size: var(--fs-sm);
-    line-height: 2;
-    color: var(--ds-ink-2);
-}
-
-html .file-text-link {
-    color: var(--ds-teal);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    text-decoration-thickness: 1px;
-}
-
-
-/* links inside body copy */
-html .file-p a,
-html .file-group a,
-html .file-intro a {
-    color: var(--ds-teal);
-    font-weight: 600;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-    text-underline-position: under;
-    border-radius: 4px;
-    transition: color 140ms ease, background 140ms ease;
-}
-
-html .file-p a:hover,
-html .file-group a:hover,
-html .file-intro a:hover {
-    color: var(--ds-teal-dark);
-    background: var(--ds-teal-tint);
-}
-
-html .file-p a:focus-visible,
-html .file-group a:focus-visible,
-html .file-intro a:focus-visible {
-    outline: 2px solid var(--ds-teal);
-    outline-offset: 2px;
-}
-
-html .file-callout {
-    background: var(--ds-parchment);
-    border: 1px solid var(--ds-hairline);
-    border-radius: var(--r-md);
-    padding: var(--s-4);
-    margin: 0 0 var(--s-4);
-}
-
-html .file-callout-title {
-    display: block;
-    margin-bottom: var(--s-1);
-    color: var(--ds-teal);
-}
-
-
-/* ============================================================
-   Install as app
-   ============================================================ */
-.rz-install {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--s-3);
-    padding: var(--s-4);
-    margin-bottom: var(--s-4);
-    background: #fff;
-    border: 1px solid var(--ds-hairline);
-    border-inline-start: 4px solid var(--ds-teal);
-    border-radius: var(--r-md);
-    box-shadow: var(--shadow-card);
-}
-
-.rz-install-copy { display: flex; flex-direction: column; gap: 2px; flex: 1 1 220px; min-width: 0; }
-.rz-install-copy b { font-size: var(--fs-body); font-weight: 700; color: var(--ds-ink); }
-.rz-install-copy span { font-size: var(--fs-sm); color: var(--ds-ink-2); line-height: 1.8; }
-
-.rz-install-btn {
-    flex: 0 0 auto;
-    min-height: 44px;
-    padding: 10px 20px;
-    border-radius: 999px;
-    border: 1px solid var(--ds-teal);
-    background: var(--ds-teal);
-    color: #fff;
-    font-family: inherit;
-    font-size: var(--fs-sm);
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 160ms ease;
-}
-
-.rz-install-btn:hover { background: var(--ds-teal-dark); }
-
-.rz-install-steps {
-    flex: 1 1 100%;
-    padding: var(--s-3) var(--s-4);
-    margin-top: var(--s-1);
-    background: var(--ds-teal-tint);
-    border-radius: var(--r-sm);
-    font-size: var(--fs-sm);
-    line-height: 1.9;
-    color: var(--ds-ink);
-}
-
-.rz-install-steps ol { margin: 0 0 var(--s-2); padding-inline-start: 1.3em; }
-.rz-install-steps li { margin-bottom: 2px; }
-.rz-install-steps p { margin: 0; font-size: var(--fs-xs); color: var(--ds-ink-2); }
-
-/* ============================================================
-   Month segmented control
-   ============================================================ */
-.rz-months {
-    display: flex;
-    gap: var(--s-2);
-    margin-bottom: var(--s-5);
-    padding: var(--s-1);
-    background: #fff;
-    border: 1px solid var(--ds-hairline);
-    border-radius: var(--r-md);
-    box-shadow: var(--shadow-card);
-}
-
-.rz-months button {
-    flex: 1 1 0;
+.rz-brand {
     display: flex;
     flex-direction: column;
-    gap: 1px;
     align-items: center;
-    padding: 10px 6px;
-    border: 1px solid transparent;
-    border-radius: var(--r-sm);
-    background: transparent;
-    font-family: inherit;
-    color: var(--ds-ink-2);
-    cursor: pointer;
-    transition: background 160ms ease, color 160ms ease;
+    gap: 5px;
 }
-
-.rz-months button:hover { background: #f6f2ea; }
-
-.rz-months button[data-active="true"] {
-    background: var(--ds-teal-tint);
-    border-color: #cfe3e0;
-    color: var(--ds-teal);
+.rz-logo {
+    font-family: Amiri, serif;
+    font-weight: 700;
+    font-size: clamp(1.65rem, 6.2vw, 2.15rem);
+    line-height: 1.25;
+    color: var(--ink);
+    letter-spacing: -0.01em;
 }
-
-.rz-month-name { font-size: var(--fs-base); font-weight: 600; }
-.rz-month-sub { font-size: var(--fs-xs); color: var(--ds-ink-2); font-variant-numeric: tabular-nums; }
-.rz-months button[data-active="true"] .rz-month-sub { color: var(--ds-teal); }
-
-/* ============================================================
-   Guest banner
-   ============================================================ */
-.rz-guest {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--s-3);
-    background: var(--ds-amber-tint);
-    border: 1px solid #f0dfba;
-    border-radius: var(--r-md);
-    padding: var(--s-4);
-    margin-bottom: var(--s-5);
+.rz-tag {
+    font-family: Plex, sans-serif;
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    color: var(--muted);
 }
-
-.rz-guest p {
-    margin: 0;
-    font-size: var(--fs-sm);
-    line-height: 1.85;
-    color: #6b5527;
-    flex: 1 1 200px;
+.rz-brand::after {
+    content: "✦";
+    font-size: 10px;
+    line-height: 1;
+    color: var(--gold);
+    margin-top: 4px;
 }
-
-.rz-guest a {
-    font-size: var(--fs-sm);
+.rz-account {
+    position: absolute;
+    top: 12px;
+    inset-inline-start: 12px;
+}
+.rz-account a {
+    display: inline-block;
+    font-family: Plex, sans-serif;
+    font-size: 11.5px;
     font-weight: 600;
-    color: #6b5527;
+    color: #6d5c3e;
     text-decoration: none;
-    border-bottom: 1px solid currentColor;
-    padding-bottom: 1px;
-}
-
-/* ============================================================
-   Overview / progress
-   ============================================================ */
-.rz-overview {
-    background: var(--ds-surface);
-    border: 1px solid var(--ds-hairline);
-    border-radius: var(--r-lg);
-    padding: var(--s-5);
-    margin-bottom: var(--s-6);
-    box-shadow: var(--shadow-card);
-}
-
-.rz-ov-row {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--s-3);
-    font-size: var(--fs-sm);
-    color: var(--ds-ink-2);
-    margin-bottom: var(--s-2);
-}
-
-.rz-ov-row b {
-    font-size: var(--fs-base);
-    font-weight: 600;
-    color: var(--ds-ink);
-    font-variant-numeric: tabular-nums;
-}
-
-.rz-ov-second { margin-top: var(--s-5); }
-
-.rz-bar {
-    height: 10px;
+    background: rgba(251, 244, 228, 0.85);
+    border: 1px solid var(--line-2);
     border-radius: 999px;
-    background: #ece7de;
-    overflow: hidden;
+    padding: 5px 13px;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.rz-account a:hover {
+    background: #f9f0dc;
+    border-color: var(--gold);
+    color: #3c3018;
+}
+.rz-account a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
 }
 
+/* ---------- nav as manuscript tabs ---------- */
+.rz-nav {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    margin: 22px 14px 0;
+    border-bottom: 1px solid var(--line-2);
+}
+.rz-nav a {
+    font-family: Amiri, serif;
+    font-size: 16px;
+    line-height: 1.4;
+    color: #6d5c3e;
+    text-decoration: none;
+    background: #f1e4c9;
+    border: 1px solid var(--line-2);
+    border-bottom: 0;
+    border-radius: 11px 11px 0 0;
+    padding: 8px 18px 9px;
+    margin-inline-start: -1px;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.rz-nav a:hover {
+    background: #f6ecd7;
+    color: #4a3f2c;
+    transform: translateY(-1px);
+}
+.rz-nav a[aria-current="page"] {
+    position: relative;
+    z-index: 2;
+    margin-bottom: -1px;
+    padding-bottom: 10px;
+    background: var(--sheet);
+    color: var(--ink);
+    border-color: var(--gold);
+    box-shadow: inset 0 -2px 0 var(--gold), 0 1px 0 0 var(--sheet);
+}
+.rz-nav a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+/* ---------- route body ---------- */
+.rz-body {
+    position: relative;
+    z-index: 1;
+    padding: 0 18px;
+    max-width: 800px;
+    margin-inline: auto;
+}
+
+/* ---------- groups & text ---------- */
+.file-group { margin: 26px 0 0; }
+.file-group-label {
+    display: block;
+    font-family: Plex, sans-serif;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: var(--label);
+    margin-bottom: 6px;
+}
+.file-group-heading {
+    margin: 0 0 10px;
+    font-family: Amiri, serif;
+    font-weight: 700;
+    font-size: clamp(1.35rem, 4.6vw, 1.7rem);
+    line-height: 1.45;
+    color: var(--ink);
+}
+.file-p {
+    margin: 0 0 12px;
+    font-size: 17.5px;
+    line-height: 2.05;
+    color: var(--body);
+}
+.file-caption {
+    margin: 12px 0 0;
+    font-family: Plex, sans-serif;
+    font-size: 11.5px;
+    line-height: 1.9;
+    color: var(--muted);
+}
+.file-header { margin: 26px 0 0; }
+.file-title {
+    margin: 0 0 8px;
+    font-family: Amiri, serif;
+    font-weight: 700;
+    font-size: clamp(1.5rem, 5vw, 1.9rem);
+    line-height: 1.4;
+    color: var(--ink);
+}
+.file-fact, .file-intro {
+    margin: 0 0 10px;
+    font-size: 16.5px;
+    line-height: 2;
+    color: var(--body);
+}
+.file-closing {
+    margin: 34px 18px 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-family: Plex, sans-serif;
+    font-size: 11.5px;
+    line-height: 1.95;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* ---------- callout ---------- */
+.file-callout {
+    position: relative;
+    margin: 16px 0 0;
+    padding: 14px 16px;
+    background: var(--wash);
+    border: 1px solid #e4d3b2;
+    border-radius: 3px;
+    font-size: 16px;
+    line-height: 1.95;
+    color: var(--body);
+}
+.file-callout::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 3px;
+    background: var(--gold);
+    opacity: 0.65;
+}
+.file-callout-title {
+    display: block;
+    font-family: Plex, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--label);
+    margin-bottom: 3px;
+}
+
+/* ---------- in-content links ---------- */
+html .file-p a,
+html .file-group a,
+html .file-intro a,
+html .rz-guest a,
+.file-text-link {
+    color: var(--green);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--line-2);
+    transition: color 0.2s ease, text-decoration-color 0.2s ease, background 0.2s ease;
+}
+html .file-p a:hover,
+html .file-group a:hover,
+html .file-intro a:hover,
+html .rz-guest a:hover,
+.file-text-link:hover {
+    color: #2b3f30;
+    text-decoration-color: var(--gold);
+    background: rgba(154, 116, 52, 0.09);
+}
+html .file-p a:focus-visible,
+html .file-group a:focus-visible,
+html .file-intro a:focus-visible,
+html .rz-guest a:focus-visible,
+.file-text-link:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* ---------- month segmented control ---------- */
+.rz-months {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin: 22px 0 0;
+    padding: 5px;
+    background: #f1e4c9;
+    border: 1px solid var(--line-2);
+    border-radius: 12px;
+}
+.rz-months button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    padding: 8px 4px 7px;
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+}
+.rz-month-name {
+    font-family: Amiri, serif;
+    font-size: 17px;
+    line-height: 1.35;
+    color: #6d5c3e;
+    transition: color 0.22s ease;
+}
+.rz-month-sub {
+    font-family: Plex, sans-serif;
+    font-size: 10px;
+    color: var(--muted);
+}
+.rz-months button:hover { background: #f8efdc; }
+.rz-months button:active { transform: scale(0.985); }
+.rz-months button[data-active="true"] {
+    background: var(--sheet);
+    border-color: var(--gold);
+    box-shadow: 0 2px 7px rgba(154, 116, 52, 0.14);
+}
+.rz-months button[data-active="true"] .rz-month-name { color: var(--ink); }
+.rz-months button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+/* ---------- guest notice ---------- */
+.rz-guest {
+    margin: 18px 0 0;
+    padding: 14px 16px;
+    border: 1px dashed var(--line-2);
+    border-radius: 3px;
+    background: var(--wash-2);
+    font-size: 15.5px;
+    line-height: 1.95;
+    color: #5a4c33;
+}
+.rz-guest p { margin: 0 0 6px; }
+
+/* ---------- progress: ring + bar ---------- */
+.rz-ring {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+}
+.rz-ring svg { transform: rotate(-90deg); display: block; }
+.rz-ring-track { fill: none; stroke: #e8d9bc; stroke-width: 7; }
+.rz-ring-bar {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 7;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1.1s cubic-bezier(0.22, 0.9, 0.28, 1);
+}
+.rz-ring-txt {
+    position: absolute;
+    font-family: Amiri, serif;
+    font-size: 15px;
+    line-height: 1;
+    color: var(--label);
+}
+.rz-bar {
+    height: 6px;
+    border-radius: 999px;
+    background: #e8d9bc;
+    overflow: hidden;
+    margin: 7px 0 0;
+}
 .rz-bar span {
     display: block;
     height: 100%;
     border-radius: 999px;
-    background: linear-gradient(90deg, var(--ds-teal), #1d857a);
-    transition: width 260ms ease;
+    background: linear-gradient(90deg, #b08a45, var(--gold));
+    transition: width 0.7s cubic-bezier(0.22, 0.9, 0.28, 1);
 }
 
-/* ============================================================
-   Day header
-   ============================================================ */
-.rz-day { margin-bottom: var(--s-6); }
+/* ---------- overview ---------- */
+.rz-overview {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: 20px 0 0;
+    padding: 16px 18px;
+    border: 1px solid var(--line-2);
+    border-radius: 4px;
+    background: linear-gradient(180deg, #fdf8ec, #f8efdc);
+}
+.rz-ov-ring {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    flex: none;
+}
+.rz-ov-ring-cap {
+    font-family: Plex, sans-serif;
+    font-size: 10.5px;
+    color: var(--label);
+    letter-spacing: 0.02em;
+}
+.rz-ov-side { flex: 1; min-width: 0; }
+.rz-ov-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: Plex, sans-serif;
+    font-size: 12.5px;
+    color: #6d5c3e;
+}
+.rz-ov-row b { font-weight: 600; color: var(--ink); }
+.rz-ov-second { margin-top: 14px; }
 
+/* ---------- day ---------- */
+.rz-day { margin: 26px 0 0; }
 .rz-day-head {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--s-3);
-    margin: 0 0 var(--s-4);
-    padding: 0 var(--s-1);
+    gap: 14px;
+    padding: 2px 0 4px;
 }
-
-.rz-day-head > div:first-child { flex: 1 1 auto; min-width: 0; }
-
+.rz-day-meta { flex: 1; min-width: 0; }
 .rz-day-num {
-    display: inline-block;
-    font-size: var(--fs-xs);
+    display: block;
+    font-family: Plex, sans-serif;
+    font-size: 10.5px;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    color: var(--ds-teal);
-    margin-bottom: 2px;
+    letter-spacing: 0.2em;
+    color: var(--label);
 }
-
 .rz-day-theme {
-    font-family: var(--ds-font-display);
-    font-size: var(--fs-h2);
+    margin: 3px 0 0;
+    font-family: Amiri, serif;
     font-weight: 700;
-    margin: 0;
-    line-height: 1.4;
-    color: var(--ds-ink);
-    overflow-wrap: anywhere;
+    font-size: clamp(1.6rem, 5.2vw, 2rem);
+    line-height: 1.35;
+    color: var(--ink);
 }
-
 .rz-day-score {
-    flex: 0 0 auto;
-    font-size: var(--fs-xs);
-    font-weight: 600;
-    color: var(--ds-ink-2);
+    font-family: Plex, sans-serif;
+    font-size: 12px;
+    color: var(--label);
     white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-    background: #fff;
-    border: 1px solid var(--ds-hairline);
-    border-radius: 999px;
-    padding: 6px 12px;
 }
 
-
-/* day-level progress bar sits under the day head */
-.rz-day > .rz-bar {
-    height: 6px;
-    margin: 0 0 var(--s-4);
-    background: #ece6db;
-}
-
-/* ============================================================
-   Training card
-   ============================================================ */
+/* ---------- training card ---------- */
 .rz-card {
-    background: var(--ds-surface);
-    border: 1px solid var(--ds-hairline);
-    border-radius: var(--r-xl);
-    padding: var(--s-5);
-    margin: 0 0 var(--s-4);
-    box-shadow: var(--shadow-card);
-    transition: border-color 200ms ease, box-shadow 200ms ease;
+    position: relative;
+    margin: 18px 0 0;
+    padding: 22px 18px 20px;
+    background: var(--sheet);
+    border: 1px solid var(--line-2);
+    animation: fade 0.6s both;
+    transition: border-color 0.25s ease, background 0.25s ease;
 }
-
+.rz-card::before,
+.rz-card::after {
+    content: "";
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    border: 1px solid var(--gold);
+    opacity: 0.5;
+    transition: opacity 0.25s ease;
+}
+.rz-card::before {
+    top: 6px;
+    inset-inline-start: 6px;
+    border-inline-end: 0;
+    border-bottom: 0;
+}
+.rz-card::after {
+    bottom: 6px;
+    inset-inline-end: 6px;
+    border-inline-start: 0;
+    border-top: 0;
+}
+.rz-card:hover::before,
+.rz-card:hover::after { opacity: 0.85; }
 .rz-card[data-done="true"] {
-    border-color: #cfe3e0;
-    background: #fcfdfc;
+    background: #f8f2e2;
+    border-color: #c9b489;
 }
-
 .rz-card-head {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--s-2);
-    margin-bottom: var(--s-3);
-}
-
-.rz-kind {
-    font-size: var(--fs-xs);
+    gap: 10px;
+    font-family: Plex, sans-serif;
+    font-size: 10.5px;
     font-weight: 600;
-    color: var(--ds-teal);
-    background: var(--ds-teal-tint);
-    border-radius: 999px;
-    padding: 4px 12px;
-    line-height: 1.6;
+    letter-spacing: 0.14em;
+    color: var(--label);
 }
-
+.rz-kind::before {
+    content: "◆";
+    font-size: 7px;
+    margin-inline-end: 7px;
+    vertical-align: 2px;
+    color: var(--gold);
+}
 .rz-count {
-    font-size: var(--fs-xs);
-    color: var(--ds-ink-2);
-    font-variant-numeric: tabular-nums;
+    margin-inline-start: auto;
+    font-weight: 400;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    color: var(--muted);
 }
-
 .rz-card-title {
-    font-family: var(--ds-font-display);
-    font-size: var(--fs-h3);
+    margin: 9px 0 0;
+    font-family: Amiri, serif;
     font-weight: 700;
-    margin: 0 0 var(--s-4);
-    line-height: 1.55;
-    color: var(--ds-ink);
+    font-size: clamp(1.35rem, 4.4vw, 1.6rem);
+    line-height: 1.45;
+    color: var(--ink);
 }
-
-/* quote */
 .rz-quote {
-    margin: 0 0 var(--s-4);
-    padding: var(--s-4) var(--s-5);
-    background: var(--ds-parchment);
-    border-radius: var(--r-md);
-    border-inline-start: 3px solid var(--ds-teal);
-    font-family: var(--ds-font-display);
-    font-size: var(--fs-quote);
+    margin: 16px 0 0;
+    padding: 16px 16px 14px;
+    background: var(--wash);
+    border: 1px solid #e4d3b2;
+    border-radius: 2px;
+    font-family: Amiri, serif;
+    font-size: 1.18rem;
     line-height: 2.05;
-    color: var(--ds-ink);
-    text-align: start;
+    color: #332a1a;
 }
-
 .rz-quote cite {
     display: block;
-    margin-top: var(--s-3);
-    padding-top: var(--s-2);
-    border-top: 1px solid #e6ddcd;
-    font-family: var(--ds-font-text);
-    font-size: var(--fs-sm);
+    margin-top: 10px;
+    font-family: Plex, sans-serif;
     font-style: normal;
-    color: var(--ds-ink-2);
+    font-size: 11.5px;
     line-height: 1.8;
+    color: var(--muted);
 }
-
-/* science note */
 .rz-why {
-    margin: 0 0 var(--s-4);
-    font-size: var(--fs-body);
-    line-height: 2;
-    color: var(--ds-ink);
+    margin: 16px 0 0;
+    font-size: 16.5px;
+    line-height: 2.05;
+    color: var(--body);
 }
-
-.rz-why b { color: var(--ds-teal); font-weight: 700; }
-
+.rz-why b {
+    font-family: Plex, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--label);
+    margin-inline-end: 4px;
+}
 .rz-src {
-    color: var(--ds-ink-2);
-    font-size: var(--fs-xs);
+    font-family: Plex, sans-serif;
+    font-size: 11.5px;
+    color: #9a8a6a;
 }
-
-/* action steps */
 .rz-steps {
-    background: var(--ds-teal-tint);
-    border: 1px solid #d9e8e5;
-    border-inline-start: 4px solid var(--ds-teal);
-    border-radius: var(--r-md);
-    padding: var(--s-4);
-    margin-bottom: var(--s-3);
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px dashed #e0cfad;
 }
-
 .rz-steps-label {
-    display: inline-block;
-    font-size: var(--fs-xs);
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    color: var(--ds-teal);
+    display: block;
+    font-family: Plex, sans-serif;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin-bottom: 7px;
 }
-
 .rz-steps ol {
-    margin: var(--s-2) 0 0;
-    padding-inline-start: 1.35em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
 }
-
 .rz-steps li {
-    font-size: var(--fs-body);
+    position: relative;
+    padding-inline-start: 27px;
+    margin-bottom: 6px;
+    counter-increment: step;
+    font-size: 17px;
     line-height: 2;
-    margin-bottom: var(--s-1);
-    color: var(--ds-ink);
+    color: var(--body);
 }
-
-.rz-steps li::marker { color: var(--ds-teal); font-weight: 700; }
-
-/* completion marker */
+.rz-steps li::before {
+    content: counter(step);
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.52em;
+    width: 18px;
+    height: 18px;
+    display: grid;
+    place-items: center;
+    font-family: Amiri, serif;
+    font-size: 12.5px;
+    line-height: 1;
+    color: var(--label);
+    border: 1px solid #d8c5a0;
+    border-radius: 50%;
+}
 .rz-marker {
-    margin: 0 0 var(--s-4);
-    padding: var(--s-3) var(--s-4);
-    border-radius: var(--r-md);
-    background: var(--ds-amber-tint);
-    border: 1px solid #eed7a4;
-    border-inline-start: 4px solid var(--ds-amber);
-    font-size: var(--fs-body);
-    line-height: 1.95;
-    color: var(--ds-amber-ink);
+    margin: 14px 0 0;
+    font-size: 15.5px;
+    line-height: 2;
+    color: #5a4c33;
 }
-
 .rz-marker b {
-    color: var(--ds-amber-soft);
-    font-weight: 700;
+    font-family: Plex, sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--label);
 }
 
-/* done button */
+/* ---------- done button ---------- */
 .rz-done {
-    width: 100%;
-    min-height: 52px;
-    padding: 12px 20px;
-    border-radius: var(--r-md);
-    border: 1px solid var(--ds-teal);
-    background: var(--ds-teal);
-    color: #fff;
-    font-family: inherit;
-    font-size: var(--fs-base);
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 18px;
+    padding: 10px 18px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    background: #f6ecd7;
+    color: #6d5c3e;
+    font-family: Plex, sans-serif;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    transition: background 160ms ease, transform 120ms ease, color 160ms ease;
+    transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease,
+        transform 0.22s ease, box-shadow 0.22s ease;
 }
-
-.rz-done:hover { background: var(--ds-teal-dark); border-color: var(--ds-teal-dark); }
-.rz-done:active { transform: translateY(1px); }
-
+.rz-done:hover {
+    background: #f9f0dc;
+    border-color: var(--gold);
+    color: #3c3018;
+    transform: translateY(-1px);
+}
+.rz-done:active { transform: translateY(0) scale(0.99); }
+.rz-done:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
 .rz-done[data-done="true"] {
-    background: #fff;
-    color: var(--ds-teal);
-    border-color: #bfdad6;
+    background: var(--green);
+    border-color: var(--green);
+    color: #f4ecd8;
+    box-shadow: 0 8px 18px rgba(63, 90, 69, 0.2);
+    animation: pop 0.4s ease;
+}
+.rz-done[data-done="true"]:hover {
+    background: #35503b;
+    color: #f8f2e2;
 }
 
-/* ============================================================
-   Path list
-   ============================================================ */
+/* ---------- path ---------- */
 .rz-path {
     list-style: none;
-    margin: var(--s-2) 0 0;
+    margin: 16px 0 0;
     padding: 0;
-    background: var(--ds-surface);
-    border: 1px solid var(--ds-hairline);
-    border-radius: var(--r-lg);
-    box-shadow: var(--shadow-card);
-    overflow: hidden;
+    border-top: 1px solid var(--line);
 }
-
-.rz-path li + li { border-top: 1px solid var(--ds-hairline); }
-
+.rz-path > li { border-bottom: 1px solid var(--line); }
 .rz-path-row {
     display: flex;
     align-items: center;
-    gap: var(--s-3);
+    gap: 14px;
     width: 100%;
-    min-height: 64px;
-    padding: var(--s-3) var(--s-4);
+    padding: 13px 4px;
     background: none;
     border: 0;
-    cursor: pointer;
     text-align: start;
-    font-family: inherit;
-    color: var(--ds-ink);
-    transition: background 140ms ease;
+    cursor: pointer;
+    transition: background 0.2s ease;
 }
-
-.rz-path-row:hover { background: #faf7f1; }
-
-.rz-path-row[data-locked="true"] { cursor: default; opacity: 0.6; }
+.rz-path-row:hover { background: var(--wash); }
+.rz-path-row:active { background: #f0e3ca; }
+.rz-path-row:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: -2px;
+}
+.rz-path-row[data-locked="true"] {
+    cursor: default;
+    opacity: 0.62;
+}
 .rz-path-row[data-locked="true"]:hover { background: none; }
-
 .rz-path-num {
-    flex: 0 0 auto;
-    width: 36px;
-    height: 36px;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line-2);
     border-radius: 50%;
-    display: inline-flex;
+    background: #faf2e0;
+    font-family: Amiri, serif;
+    font-size: 15px;
+    line-height: 1;
+    color: var(--label);
+}
+.rz-path-meta {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+.rz-path-theme {
+    font-family: Amiri, serif;
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--ink);
+}
+.rz-path-sub {
+    font-family: Plex, sans-serif;
+    font-size: 11px;
+    color: var(--muted);
+}
+.rz-path-state {
+    flex: none;
+    font-family: Plex, sans-serif;
+    font-size: 14px;
+    color: var(--green);
+}
+.rz-path > li .rz-day { margin: 0 0 18px; }
+.rz-path > li .rz-day-head { display: none; }
+
+/* ---------- install (PWA) ---------- */
+.rz-install {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    font-family: var(--ds-font-display);
-    font-size: var(--fs-base);
-    font-weight: 700;
-    color: var(--ds-teal);
-    background: var(--ds-teal-tint);
-    font-variant-numeric: tabular-nums;
+    gap: 12px;
+    margin: 20px 0 0;
+    padding: 15px 16px;
+    border: 1px solid var(--line-2);
+    border-radius: 4px;
+    background: linear-gradient(180deg, #fdf8ec, #f7edd9);
 }
-
-.rz-path-meta { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0; }
-.rz-path-theme { font-size: var(--fs-body); font-weight: 600; }
-.rz-path-sub { font-size: var(--fs-xs); color: var(--ds-ink-2); font-variant-numeric: tabular-nums; }
-.rz-path-state { flex: 0 0 auto; color: var(--ds-teal); font-weight: 700; font-size: var(--fs-sm); }
-
-
-/* day expanded inside the path list */
-.rz-path li .rz-day {
-    margin: 0;
-    padding: var(--s-5);
-    border-top: 1px solid var(--ds-hairline);
-    background: #fbf9f4;
+.rz-install-copy {
+    flex: 1;
+    min-width: 170px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
 }
-.rz-path li .rz-day-head { padding: 0; }
-.rz-path li .rz-day .rz-card:last-child { margin-bottom: 0; }
+.rz-install-copy b {
+    font-family: Amiri, serif;
+    font-size: 16.5px;
+    line-height: 1.4;
+    color: var(--ink);
+}
+.rz-install-copy span {
+    font-family: Plex, sans-serif;
+    font-size: 11.5px;
+    line-height: 1.85;
+    color: #6d5c3e;
+}
+.rz-install-btn {
+    flex: none;
+    padding: 9px 16px;
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    background: var(--sheet);
+    color: #6d4f1c;
+    font-family: Plex, sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.rz-install-btn:hover {
+    background: var(--gold);
+    color: #fdf8ec;
+    transform: translateY(-1px);
+}
+.rz-install-btn:active { transform: translateY(0) scale(0.99); }
+.rz-install-btn:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+.rz-install-steps {
+    flex-basis: 100%;
+    margin-top: 2px;
+    padding-top: 10px;
+    border-top: 1px dashed #e0cfad;
+    font-family: Plex, sans-serif;
+    font-size: 12px;
+    line-height: 1.9;
+    color: #5a4c33;
+}
+.rz-install-steps ol {
+    margin: 0 0 6px;
+    padding-inline-start: 18px;
+}
+.rz-install-steps p { margin: 0; color: var(--muted); }
 
-/* ============================================================
-   Auth
-   ============================================================ */
+/* ---------- auth ---------- */
 .rz-auth {
-    background: var(--ds-surface);
-    border: 1px solid var(--ds-hairline);
-    border-radius: var(--r-lg);
-    padding: var(--s-5);
-    margin: var(--s-3) 0;
-    box-shadow: var(--shadow-card);
+    margin: 18px 0 0;
+    padding: 18px;
+    border: 1px solid var(--line-2);
+    border-radius: 4px;
+    background: linear-gradient(180deg, #fdf8ec, #f8efdc);
 }
-
+.rz-auth-compact { padding: 16px; }
 .rz-tabs {
     display: flex;
-    gap: var(--s-1);
-    padding: var(--s-1);
-    margin-bottom: var(--s-5);
-    background: #f4f1ea;
-    border-radius: var(--r-md);
+    gap: 6px;
+    margin-bottom: 14px;
 }
-
 .rz-tabs button {
-    flex: 1 1 0;
-    min-height: 40px;
-    padding: 8px;
-    border-radius: var(--r-sm);
-    border: 1px solid transparent;
-    background: transparent;
-    font-family: inherit;
-    font-size: var(--fs-sm);
+    flex: 1;
+    padding: 9px 8px;
+    border: 1px solid var(--line-2);
+    border-radius: 9px;
+    background: #f1e4c9;
+    color: #6d5c3e;
+    font-family: Plex, sans-serif;
+    font-size: 12.5px;
     font-weight: 600;
     cursor: pointer;
-    color: var(--ds-ink-2);
-    transition: background 140ms ease, color 140ms ease;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
-
+.rz-tabs button:hover { background: #f7eeda; }
 .rz-tabs button[data-active="true"] {
-    background: #fff;
-    border-color: var(--ds-hairline);
-    color: var(--ds-ink);
-    box-shadow: 0 1px 2px rgba(27, 26, 24, 0.06);
+    background: var(--sheet);
+    border-color: var(--gold);
+    color: var(--ink);
 }
-
-.rz-field { display: block; margin-bottom: var(--s-4); }
-
+.rz-tabs button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+.rz-field { display: block; margin-bottom: 12px; }
 .rz-field span {
     display: block;
-    font-size: var(--fs-sm);
+    margin-bottom: 5px;
+    font-family: Plex, sans-serif;
+    font-size: 11.5px;
     font-weight: 600;
-    color: var(--ds-ink-2);
-    margin-bottom: var(--s-2);
+    color: #6d5c3e;
 }
-
 .rz-field input {
     width: 100%;
-    box-sizing: border-box;
-    min-height: 50px;
-    padding: 12px 14px;
-    font-family: inherit;
-    font-size: var(--fs-base);
-    border: 1px solid #ddd6c9;
-    border-radius: var(--r-sm);
-    background: #fff;
-    color: var(--ds-ink);
-    transition: border-color 140ms ease, box-shadow 140ms ease;
+    padding: 11px 12px;
+    border: 1px solid var(--line-2);
+    border-radius: 9px;
+    background: #fdf8ec;
+    font-family: Plex, sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-
 .rz-field input:focus {
     outline: none;
-    border-color: var(--ds-teal);
-    box-shadow: 0 0 0 3px rgba(20, 104, 95, 0.15);
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(154, 116, 52, 0.16);
 }
-
 .rz-primary {
     width: 100%;
-    min-height: 52px;
-    border-radius: var(--r-md);
-    border: 1px solid var(--ds-teal);
-    background: var(--ds-teal);
-    color: #fff;
-    font-family: inherit;
-    font-size: var(--fs-base);
+    padding: 12px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--green);
+    color: #f6f1e4;
+    font-family: Plex, sans-serif;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    transition: background 160ms ease;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
-
-.rz-primary:hover { background: var(--ds-teal-dark); }
-.rz-primary:disabled { opacity: 0.55; cursor: default; }
-
+.rz-primary:hover {
+    background: #35503b;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(63, 90, 69, 0.18);
+}
+.rz-primary:active { transform: translateY(0) scale(0.995); }
+.rz-primary:disabled { opacity: 0.6; cursor: default; transform: none; box-shadow: none; }
+.rz-primary:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
 .rz-secondary {
-    min-height: 44px;
-    padding: 10px 22px;
-    border-radius: var(--r-md);
-    border: 1px solid var(--ds-hairline);
-    background: #fff;
-    font-family: inherit;
-    font-size: var(--fs-sm);
+    margin-top: 6px;
+    padding: 9px 18px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    background: var(--sheet);
+    color: #6d5c3e;
+    font-family: Plex, sans-serif;
+    font-size: 12.5px;
     font-weight: 600;
     cursor: pointer;
-    color: var(--ds-ink);
-    transition: border-color 140ms ease, background 140ms ease;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
-
-.rz-secondary:hover { border-color: var(--ds-teal); background: var(--ds-teal-tint); }
-
+.rz-secondary:hover {
+    background: #f9f0dc;
+    border-color: var(--gold);
+    color: #3c3018;
+}
+.rz-secondary:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
 .rz-error {
-    margin: 0 0 var(--s-3);
-    padding: 10px 14px;
-    border-radius: var(--r-sm);
-    background: #fdf0ee;
-    border: 1px solid #f3d3cd;
-    font-size: var(--fs-sm);
-    color: #9c3527;
+    margin: 0 0 10px;
+    font-family: Plex, sans-serif;
+    font-size: 12.5px;
     line-height: 1.8;
+    color: #8a2b1f;
 }
-
 .rz-fine {
-    margin: var(--s-3) 0 0;
-    font-size: var(--fs-xs);
-    color: var(--ds-ink-2);
-    text-align: center;
+    margin: 10px 0 0;
+    font-family: Plex, sans-serif;
+    font-size: 11px;
     line-height: 1.8;
+    color: var(--muted);
+    text-align: center;
 }
 
-/* ============================================================
-   Larger screens
-   ============================================================ */
-@media (min-width: 768px) {
-    .rz-shell { max-width: 780px; padding: var(--s-7) var(--s-6) 96px; }
-    .rz-card { padding: var(--s-6); }
-    .rz-quote { padding: var(--s-5) var(--s-6); }
-    .rz-done { width: auto; min-width: 260px; }
-    .rz-nav { display: inline-grid; grid-template-columns: repeat(3, auto); }
-    .rz-nav a { padding: 8px 30px; }
+/* ---------- motion ---------- */
+@keyframes fade {
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: none; }
 }
+@keyframes pop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+.rz-day,
+.rz-overview,
+.file-group { animation: fade 0.55s both; }
+.rz-day:nth-of-type(2) { animation-delay: 0.05s; }
 
 @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; animation: none !important; }
+    html { scroll-behavior: auto; }
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ---------- wider screens ---------- */
+@media (min-width: 640px) {
+    .rz-body { padding: 0 34px; }
+    .rz-card { padding: 26px 24px 24px; }
+    .file-p { font-size: 18px; }
+    .rz-top { margin: 20px 24px 0; padding: 38px 20px 24px; }
+    .rz-nav { margin: 24px 24px 0; }
+    .file-closing { margin: 40px 34px 0; }
+}
+@media (min-width: 900px) {
+    .rz-shell {
+        margin: 30px auto;
+        min-height: calc(100vh - 60px);
+        border: 1px solid var(--line-2);
+    }
+    .rz-nav a { font-size: 17px; padding: 9px 24px 10px; }
+    .rz-overview { padding: 20px 22px; }
 }
