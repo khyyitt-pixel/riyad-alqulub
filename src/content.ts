@@ -1,5 +1,6 @@
 import { RAJAB_EXTRA } from './content-extra';
 import { SHABAN } from './content-shaban';
+import { RAMADAN } from './content-ramadan';
 
 export type Training = {
     id: string;
@@ -583,5 +584,5 @@ RAJAB.forEach((d) => {
 export const months: Month[] = [
     { key: 'rajab', name: 'رجب', start: '2026-12-10', end: '2027-01-08', days: RAJAB },
     { key: 'shaban', name: 'شعبان', start: '2027-01-09', end: '2027-02-07', days: SHABAN },
-    { key: 'ramadan', name: 'رمضان', start: '2027-02-08', end: '2027-03-09', days: [] },
+    { key: 'ramadan', name: 'رمضان', start: '2027-02-08', end: '2027-03-09', days: RAMADAN },
 ];
