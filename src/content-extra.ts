@@ -47,7 +47,7 @@ export const RAJAB_EXTRA: Record<number, Training[]> = {
             kind: 'من العلم',
             title: 'المية قبل الشغل',
             why: 'نقص بسيط في سوائل الجسم، حوالي ١٪ من الوزن، بيأثر على المزاج والتركيز والإحساس بالتعب، حتى من غير ما تحس بالعطش. التعب اللي بتحسبه كسل ساعات بيكون نقص مية.',
-            whyRef: 'Ganio et al., Mild dehydration and mood, British Journal of Nutrition, 2011',
+            whyRef: 'Ganio et al., Mild dehydration impairs cognitive performance and mood of men, British Journal of Nutrition, 2011',
             action: [
                 'كوباية مية أول حاجة بعد ما تصحى.',
                 'حط زجاجة مية جنبك وخلصها قبل الضهر.',
