@@ -1,0 +1,155 @@
+@font-face { font-family: "Amiri"; src: url("./fonts/amiri-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Amiri"; src: url("./fonts/amiri-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Plex Arabic"; src: url("./fonts/plex-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Plex Arabic"; src: url("./fonts/plex-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+
+html, body, #root { margin: 0; min-height: 100%; }
+body { background: var(--ds-page); }
+
+:root {
+    --ds-font-display: "Amiri", "Aime", Georgia, serif;
+    --ds-font-text: "Plex Arabic", "KMR Melange Grotesk", "Noto Sans Arabic", system-ui, sans-serif;
+    --rz-ink: var(--ds-ink);
+    --rz-ink-2: var(--ds-ink-2);
+    --rz-line: var(--ds-hairline);
+    --rz-teal: var(--ds-teal);
+    --rz-soft: #f4f2f0;
+}
+
+html .file-title { font-family: "Amiri", "Aime", Georgia, serif; font-size: 40px; line-height: 1.3; letter-spacing: 0; }
+html .file-group-heading { font-family: "Amiri", "Aime", Georgia, serif; font-size: 24px; line-height: 1.45; letter-spacing: 0; }
+html .file-intro { font-family: "Plex Arabic", system-ui, sans-serif; font-size: 16px; line-height: 1.9; }
+html .file-p, html .file-bullets li { font-size: 15.5px; line-height: 1.95; font-weight: 400; }
+html .file-key { font-family: "Amiri", "Aime", Georgia, serif; font-size: 21px; line-height: 2.1; letter-spacing: 0; }
+html .file-caption { font-size: 13px; line-height: 1.8; }
+html .file-group-label { font-size: 12.5px; letter-spacing: 0; }
+
+/* ---------- shell ---------- */
+.rz-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 4px 0 14px;
+}
+.rz-brand { display: flex; flex-direction: column; gap: 2px; }
+.rz-logo { font-family: "Amiri", Georgia, serif; font-size: 27px; line-height: 1.2; color: var(--rz-ink); }
+.rz-tag { font-size: 12.5px; color: var(--rz-ink-2); }
+.rz-account a { font-size: 13.5px; color: var(--rz-ink-2); text-decoration: none; border: 1px solid var(--rz-line); border-radius: 999px; padding: 7px 14px; white-space: nowrap; }
+.rz-nav { display: flex; gap: 20px; border-bottom: 1px solid var(--rz-line); margin-bottom: 16px; }
+.rz-nav a { padding: 11px 0; color: var(--rz-ink-2); text-decoration: none; font-size: 14.5px; }
+.rz-nav a[aria-current="page"] { color: var(--rz-ink); box-shadow: inset 0 -2px 0 var(--rz-teal); }
+
+/* ---------- month chips ---------- */
+.rz-months { display: flex; gap: 8px; margin-bottom: 14px; }
+.rz-months button {
+    flex: 1 1 0; display: flex; flex-direction: column; gap: 2px; align-items: center;
+    padding: 10px 6px; border-radius: 14px; border: 1px solid var(--rz-line); background: #fff;
+    font-family: inherit; cursor: pointer; color: var(--rz-ink);
+}
+.rz-months button[data-active="true"] { border-color: var(--rz-teal); background: #eff6f5; }
+.rz-month-name { font-size: 15px; font-weight: 600; }
+.rz-month-sub { font-size: 11px; color: var(--rz-ink-2); }
+
+/* ---------- guest banner ---------- */
+.rz-guest {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    background: #fdf6e9; border: 1px solid #f0e2c4; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px;
+}
+.rz-guest p { margin: 0; font-size: 13.5px; line-height: 1.75; color: #6b5527; flex: 1 1 190px; }
+.rz-guest a { font-size: 13.5px; font-weight: 600; color: #6b5527; text-decoration: none; border-bottom: 1px solid #6b5527; }
+
+/* ---------- overview ---------- */
+.rz-overview { background: #fff; border: 1px solid var(--rz-line); border-radius: 18px; padding: 14px 16px 16px; margin-bottom: 18px; }
+.rz-ov-row { display: flex; align-items: baseline; justify-content: space-between; font-size: 13px; color: var(--rz-ink-2); margin-bottom: 8px; }
+.rz-ov-row b { font-size: 15px; color: var(--rz-ink); }
+.rz-ov-second { margin-top: 14px; }
+.rz-bar { height: 8px; border-radius: 999px; background: #eceae7; overflow: hidden; }
+.rz-bar span { display: block; height: 100%; background: var(--rz-teal); border-radius: 999px; transition: width 220ms ease; }
+
+/* ---------- day + cards ---------- */
+.rz-day { margin-bottom: 8px; }
+.rz-day-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.rz-day-num { font-size: 12.5px; color: var(--rz-ink-2); }
+.rz-day-theme { font-family: "Amiri", Georgia, serif; font-size: 25px; margin: 2px 0 0; line-height: 1.35; }
+.rz-day-score { font-size: 13px; color: var(--rz-ink-2); white-space: nowrap; padding-top: 4px; }
+
+.rz-card { background: #fff; border: 1px solid var(--rz-line); border-radius: 18px; padding: 16px; margin: 14px 0; }
+.rz-card[data-done="true"] { border-color: #cfe3e0; background: #fbfdfd; }
+.rz-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.rz-kind { font-size: 11px; letter-spacing: 0; color: var(--rz-teal); background: #eff6f5; border-radius: 999px; padding: 4px 10px; }
+.rz-count { font-size: 11.5px; color: var(--rz-ink-2); }
+.rz-card-title { font-size: 18px; margin: 2px 0 12px; line-height: 1.5; font-weight: 600; }
+.rz-quote {
+    margin: 0 0 14px; padding: 12px 14px; background: var(--rz-soft); border-radius: 14px;
+    border-inline-start: 3px solid var(--rz-teal);
+    font-family: "Amiri", Georgia, serif; font-size: 19px; line-height: 2; color: var(--rz-ink);
+}
+.rz-quote cite { display: block; margin-top: 8px; font-family: "Plex Arabic", system-ui, sans-serif; font-size: 12px; font-style: normal; color: var(--rz-ink-2); line-height: 1.7; }
+.rz-why { margin: 0 0 14px; font-size: 14px; line-height: 1.95; color: var(--rz-ink); }
+.rz-why b { color: var(--rz-teal); }
+.rz-src { color: var(--rz-ink-2); font-size: 12px; }
+.rz-steps { background: var(--rz-soft); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
+.rz-steps-label { font-size: 12px; color: var(--rz-ink-2); }
+.rz-steps ol { margin: 6px 0 0; padding-inline-start: 18px; }
+.rz-steps li { font-size: 14.5px; line-height: 1.95; margin-bottom: 4px; }
+.rz-marker { margin: 0 0 14px; font-size: 13.5px; line-height: 1.9; color: var(--rz-ink-2); }
+.rz-marker b { color: var(--rz-ink); }
+.rz-done {
+    width: 100%; min-height: 48px; padding: 12px 18px; border-radius: 999px; cursor: pointer;
+    font-family: inherit; font-size: 15.5px; font-weight: 600;
+    border: 1px solid var(--rz-teal); background: var(--rz-teal); color: #fff;
+}
+.rz-done[data-done="true"] { background: #fff; color: var(--rz-teal); }
+
+/* ---------- path ---------- */
+.rz-path { list-style: none; margin: 8px 0 0; padding: 0; }
+.rz-path li { border-bottom: 1px solid var(--rz-line); }
+.rz-path-row {
+    display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 12px 0;
+    background: none; border: 0; cursor: pointer; text-align: start; font-family: inherit; color: var(--rz-ink);
+}
+.rz-path-row[data-locked="true"] { cursor: default; opacity: 0.55; }
+.rz-path-num {
+    flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 600; color: var(--rz-ink-2); background: #f1eeec;
+}
+.rz-path-meta { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; }
+.rz-path-theme { font-size: 15px; font-weight: 600; }
+.rz-path-sub { font-size: 11.5px; color: var(--rz-ink-2); }
+.rz-path-state { flex: 0 0 auto; color: var(--rz-teal); font-weight: 600; font-size: 14px; }
+
+/* ---------- auth ---------- */
+.rz-auth { background: #fff; border: 1px solid var(--rz-line); border-radius: 18px; padding: 16px; margin: 14px 0; }
+.rz-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+.rz-tabs button {
+    flex: 1 1 0; padding: 10px; border-radius: 12px; border: 1px solid var(--rz-line); background: #fff;
+    font-family: inherit; font-size: 14px; cursor: pointer; color: var(--rz-ink-2);
+}
+.rz-tabs button[data-active="true"] { border-color: var(--rz-teal); color: var(--rz-ink); background: #eff6f5; }
+.rz-field { display: block; margin-bottom: 12px; }
+.rz-field span { display: block; font-size: 12.5px; color: var(--rz-ink-2); margin-bottom: 6px; }
+.rz-field input {
+    width: 100%; box-sizing: border-box; min-height: 46px; padding: 10px 12px; font-family: inherit; font-size: 15px;
+    border: 1px solid var(--rz-line); border-radius: 12px; background: #fff; color: var(--rz-ink);
+}
+.rz-field input:focus { outline: 2px solid #cfe3e0; border-color: var(--rz-teal); }
+.rz-primary {
+    width: 100%; min-height: 48px; border-radius: 999px; border: 1px solid var(--rz-teal); background: var(--rz-teal);
+    color: #fff; font-family: inherit; font-size: 15.5px; font-weight: 600; cursor: pointer;
+}
+.rz-primary:disabled { opacity: 0.6; cursor: default; }
+.rz-secondary {
+    min-height: 44px; padding: 10px 22px; border-radius: 999px; border: 1px solid var(--rz-line); background: #fff;
+    font-family: inherit; font-size: 14px; cursor: pointer; color: var(--rz-ink);
+}
+.rz-error { margin: 0 0 12px; font-size: 13px; color: #b4453a; line-height: 1.7; }
+.rz-fine { margin: 10px 0 0; font-size: 11.5px; color: var(--rz-ink-2); text-align: center; }
+
+@media (min-width: 768px) {
+    html .file-title { font-size: 44px; }
+    html .file-group-heading { font-size: 26px; }
+    html .file-key { font-size: 23px; }
+    html .file-p, html .file-bullets li { font-size: 16.5px; }
+    .rz-logo { font-size: 31px; }
+    .rz-card { padding: 20px; }
+    .rz-done { width: auto; min-width: 240px; }
+    .rz-quote { font-size: 20px; }
+}
