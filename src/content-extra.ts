@@ -255,7 +255,7 @@ export const RAJAB_EXTRA: Record<number, Training[]> = {
             kind: 'من العلم',
             title: 'بتأجل عشان تحس أحسن',
             why: 'التسويف بيريّح للحظة: بتهرب من الإحساس الوحش اللي المهمة بتعمله، والتريّح ده بيقوّي العادة. عشان كده الحل مش خطة أحسن بس، هو إنك تتحمل الإحساس شوية أطول.',
-            whyRef: 'Sirois & Pychyl, Procrastination and the priority of short-term mood repair, Social and Personality Psychology Compass, 2013',
+            whyRef: 'Sirois & Pychyl, Procrastination and the priority of short-term mood regulation: consequences for future self, Social and Personality Psychology Compass, 2013',
             action: [
                 'قبل ما تبدأ، اقعد دقيقة ساكت من غير فون، وسيب الإحساس الوحش موجود.',
                 'بعد الدقيقة ابدأ المهمة من غير ما تحاول تحس حاجة.',
