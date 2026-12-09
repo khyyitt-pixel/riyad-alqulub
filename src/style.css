@@ -282,6 +282,61 @@ html .file-callout-title {
     color: var(--ds-teal);
 }
 
+
+/* ============================================================
+   Install as app
+   ============================================================ */
+.rz-install {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+    padding: var(--s-4);
+    margin-bottom: var(--s-4);
+    background: #fff;
+    border: 1px solid var(--ds-hairline);
+    border-inline-start: 4px solid var(--ds-teal);
+    border-radius: var(--r-md);
+    box-shadow: var(--shadow-card);
+}
+
+.rz-install-copy { display: flex; flex-direction: column; gap: 2px; flex: 1 1 220px; min-width: 0; }
+.rz-install-copy b { font-size: var(--fs-body); font-weight: 700; color: var(--ds-ink); }
+.rz-install-copy span { font-size: var(--fs-sm); color: var(--ds-ink-2); line-height: 1.8; }
+
+.rz-install-btn {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1px solid var(--ds-teal);
+    background: var(--ds-teal);
+    color: #fff;
+    font-family: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 160ms ease;
+}
+
+.rz-install-btn:hover { background: var(--ds-teal-dark); }
+
+.rz-install-steps {
+    flex: 1 1 100%;
+    padding: var(--s-3) var(--s-4);
+    margin-top: var(--s-1);
+    background: var(--ds-teal-tint);
+    border-radius: var(--r-sm);
+    font-size: var(--fs-sm);
+    line-height: 1.9;
+    color: var(--ds-ink);
+}
+
+.rz-install-steps ol { margin: 0 0 var(--s-2); padding-inline-start: 1.3em; }
+.rz-install-steps li { margin-bottom: 2px; }
+.rz-install-steps p { margin: 0; font-size: var(--fs-xs); color: var(--ds-ink-2); }
+
 /* ============================================================
    Month segmented control
    ============================================================ */

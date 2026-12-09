@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Callout, Caption, Closing, FileCard, Group, NavLink, Paragraph, Route, Routes, TextLink, useLocalState } from './ui';
 import { months, type Day, type Month, type Training } from './content';
 import * as sb from './supabase';
+import { InstallApp } from './pwa';
 
 const DAY_MS = 86400000;
 
@@ -383,6 +384,7 @@ function TodayScreen({ store }: { store: ReturnType<typeof useStore> }) {
 
     return (
         <>
+            <InstallApp />
             <div className="rz-months">
                 {months.map((m) => (
                     <button key={m.key} type="button" data-active={m.key === month.key ? 'true' : 'false'} onClick={() => setMonthKey(m.key)}>
