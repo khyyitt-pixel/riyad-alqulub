@@ -676,6 +676,17 @@ html .file-callout-title {
 .rz-path-sub { font-size: var(--fs-xs); color: var(--ds-ink-2); font-variant-numeric: tabular-nums; }
 .rz-path-state { flex: 0 0 auto; color: var(--ds-teal); font-weight: 700; font-size: var(--fs-sm); }
 
+
+/* day expanded inside the path list */
+.rz-path li .rz-day {
+    margin: 0;
+    padding: var(--s-5);
+    border-top: 1px solid var(--ds-hairline);
+    background: #fbf9f4;
+}
+.rz-path li .rz-day-head { padding: 0; }
+.rz-path li .rz-day .rz-card:last-child { margin-bottom: 0; }
+
 /* ============================================================
    Auth
    ============================================================ */
@@ -805,7 +816,7 @@ html .file-callout-title {
    Larger screens
    ============================================================ */
 @media (min-width: 768px) {
-    .rz-shell { max-width: 860px; padding: var(--s-7) var(--s-6) 96px; }
+    .rz-shell { max-width: 780px; padding: var(--s-7) var(--s-6) 96px; }
     .rz-card { padding: var(--s-6); }
     .rz-quote { padding: var(--s-5) var(--s-6); }
     .rz-done { width: auto; min-width: 260px; }
