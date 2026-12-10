@@ -37,6 +37,13 @@ function hasStarted(month: Month, now = new Date()) {
     return startOfToday(now).getTime() >= parseLocal(month.start).getTime();
 }
 
+function monthLabel(month: Month, now = new Date()) {
+    const t = startOfToday(now).getTime();
+    if (t < parseLocal(month.start).getTime()) return fmtDate(month.start);
+    if (t > parseLocal(month.end).getTime()) return 'خلص';
+    return 'جاري';
+}
+
 function isUnlocked(month: Month, n: number, now = new Date()) {
     if (!hasStarted(month, now)) return n === 1;
     return n <= dayNumber(month, now);
@@ -406,9 +413,30 @@ function AuthForm({
     );
 }
 
-function TodayScreen({ store }: { store: ReturnType<typeof useStore> }) {
+function MonthStrip({ month, onPick }: { month: Month; onPick: (key: string) => void }) {
     const now = new Date();
-    const [monthKey, setMonthKey] = useState<string>(() => activeMonth(now).key);
+    return (
+        <div className="rz-months">
+            {months.map((m) => (
+                <button key={m.key} type="button" data-active={m.key === month.key ? 'true' : 'false'} onClick={() => onPick(m.key)}>
+                    <span className="rz-month-name">{m.name}</span>
+                    <span className="rz-month-sub">{monthLabel(m, now)}</span>
+                </button>
+            ))}
+        </div>
+    );
+}
+
+function TodayScreen({
+    store,
+    monthKey,
+    setMonthKey,
+}: {
+    store: ReturnType<typeof useStore>;
+    monthKey: string;
+    setMonthKey: (key: string) => void;
+}) {
+    const now = new Date();
     const month = months.find((m) => m.key === monthKey) || activeMonth(now);
     const started = hasStarted(month, now);
     const n = dayNumber(month, now);
@@ -419,14 +447,7 @@ function TodayScreen({ store }: { store: ReturnType<typeof useStore> }) {
     return (
         <>
             <InstallApp />
-            <div className="rz-months">
-                {months.map((m) => (
-                    <button key={m.key} type="button" data-active={m.key === month.key ? 'true' : 'false'} onClick={() => setMonthKey(m.key)}>
-                        <span className="rz-month-name">{m.name}</span>
-                        <span className="rz-month-sub">{hasStarted(m, now) ? 'جاري' : fmtDate(m.start)}</span>
-                    </button>
-                ))}
-            </div>
+            <MonthStrip month={month} onPick={setMonthKey} />
 
             {!store.session ? (
                 <div className="rz-guest">
@@ -476,18 +497,33 @@ function TodayScreen({ store }: { store: ReturnType<typeof useStore> }) {
     );
 }
 
-function PathScreen({ store }: { store: ReturnType<typeof useStore> }) {
+function PathScreen({
+    store,
+    monthKey,
+    setMonthKey,
+}: {
+    store: ReturnType<typeof useStore>;
+    monthKey: string;
+    setMonthKey: (key: string) => void;
+}) {
     const now = new Date();
-    const month = activeMonth(now);
+    const month = months.find((m) => m.key === monthKey) || activeMonth(now);
+    const started = hasStarted(month, now);
     const [open, setOpen] = useState<number | null>(() => dayNumber(month, now));
 
     return (
         <>
+            <MonthStrip month={month} onPick={setMonthKey} />
             <Group label={month.name} heading={`مسار ${month.name}`}>
                 <Paragraph>
                     {`${fmtDate(month.start)} — ${fmtDate(month.end)}. كل يوم بيتفتح في يومه، والتدريبات بتزيد عمقًا كل ما تتقدم.`}
                 </Paragraph>
             </Group>
+            {!started ? (
+                <Callout title="لسه بدري" tone="note">
+                    {`${month.name} يبدأ ${fmtDate(month.start)}. التدريب الأول مفتوح للتجربة، وباقي الأيام بتتفتح يوم بيوم.`}
+                </Callout>
+            ) : null}
             <ul className="rz-path">
                 {month.days.map((d) => {
                     const unlocked = isUnlocked(month, d.n, now);
@@ -567,6 +603,7 @@ function AccountScreen({ store }: { store: ReturnType<typeof useStore> }) {
 
 export function App() {
     const store = useStore();
+    const [monthKey, setMonthKey] = useState<string>(() => activeMonth().key);
 
     return (
         <FileCard lang="ar" dir="rtl">
@@ -588,8 +625,8 @@ export function App() {
             </nav>
             <div className="rz-body">
                 <Routes>
-                    <Route path="/" element={<TodayScreen store={store} />} />
-                    <Route path="/path" element={<PathScreen store={store} />} />
+                    <Route path="/" element={<TodayScreen store={store} monthKey={monthKey} setMonthKey={setMonthKey} />} />
+                    <Route path="/path" element={<PathScreen store={store} monthKey={monthKey} setMonthKey={setMonthKey} />} />
                     <Route path="/account" element={<AccountScreen store={store} />} />
                 </Routes>
             </div>
